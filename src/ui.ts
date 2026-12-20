@@ -108,3 +108,115 @@ export function result(e:Exam){
     <div class="history">${e.log.map(l=>`<div><time>${clock(l.at)}</time>${l.label}<b>−${l.points}점</b></div>`).join('')||'<div>감점 내역이 없습니다.</div>'}</div>
     <div class="actions"><button id="return">${icon('home')}처음으로</button><button class="gold" id="retry">${icon('restart')}다시하기</button></div>`
 }
+
+const cockpit=`<svg viewBox="0 0 1280 800" preserveAspectRatio="none" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hood" x2="0" y2="1"><stop stop-color="#ffc938"/><stop offset=".13" stop-color="#ffae00"/><stop offset="1" stop-color="#603a02"/></linearGradient>
+    <linearGradient id="leather" x2="0" y2="1"><stop stop-color="#3c4855"/><stop offset=".35" stop-color="#192331"/><stop offset="1" stop-color="#081420"/></linearGradient>
+    <linearGradient id="plastic"><stop stop-color="#08111c"/><stop offset=".26" stop-color="#3e4a5a"/><stop offset=".48" stop-color="#101723"/><stop offset="1" stop-color="#050a14"/></linearGradient>
+  </defs>
+  <path fill="url(#hood)" d="M0 581Q600 531 1280 584V800H0Z"/>
+  <path fill="url(#plastic)" d="M0 0h92L15 480l64 155H0zm1280 0h-54l54 390z"/>
+  <path fill="#0d1520" d="M0 545Q570 603 1280 559V800H0Z"/>
+  <path fill="url(#leather)" d="M0 560Q520 614 1280 575V800H0Z"/>
+  <path fill="#0c131f" d="M0 676 Q610 709 1280 665V800H0Z"/>
+  <path fill="none" stroke="#808994" stroke-width="5" d="M0 673Q610 706 1280 662"/>
+  <path fill="none" stroke="#5b6370" stroke-width="2" stroke-dasharray="5 5" d="M0 653Q610 686 1280 642"/>
+  <path fill="#111924" stroke="#3a414a" stroke-width="7" d="M340 800Q355 572 454 567Q620 538 826 567Q925 572 940 800Z"/>
+</svg>
+<div class="rim"><div id="wheel"><i></i></div></div>`
+const meters=(d:number)=>Math.max(0,Math.ceil(d))+'m'
+function guide(e:Exam):[Icon,string,string?]{
+  const c=e.car,d=e.distance
+  const back= Math.max(0,e.hillMax+c.z-3.52)
+  if(e.activeAlert){
+    if(e.stoppedAt<0)return ['warning','즉시 멈추세요!','급정지 · Space']
+    if(e.releaseAt<0)return ['warning','비상등을 켜세요','비상등 · H']
+    if(e.time<e.releaseAt)return ['warning','정지 상태를 유지하세요','해제 대기']
+    return ['forward','비상등을 끄고 출발하세요','돌발 해제 · H']
+  }
+  if(!c.belt)return ['wheel','B 키로 안전띠를 착용하세요']
+  if(!c.ignition)return ['wheel','I 키를 눌러 시동을 거세요']
+  if(c.handbrake&&e.stage!==4&&(e.started||c.gear==='D'&&c.signal===-1))return ['wheel','F 키로 주차브레이크를 해제하세요']
+  if(e.free&&d<12)return ['forward','W 가속　S 제동　A D 조향']
+  switch(e.stage){
+    case 0:case 1:
+      if(c.gear!=='D')return ['wheel','브레이크를 밟고 1 키로 D에 놓으세요']
+      if(!e.started&&c.signal!==-1)return ['turn','Q 키로 좌측 지시등을 켜세요']
+      if(!e.started)return ['forward','브레이크를 놓고 천천히 출발하세요']
+      return ['forward','시속 20km 이하로 주행하세요']
+    case 2:
+      if(d>40)return ['forward','내리막에서 속도를 줄이세요']
+      if(e.hillAt>=0)return ['forward','W 키로 경사를 올라가세요',back>.02?'밀림 '+back.toFixed(2)+'m':'정지 확인 · '+Math.ceil(30-e.time+e.hillAt)+'초']
+      if(d>=29.48&&d<=35.48)return ['warning','정지 구역입니다. 완전히 멈추세요']
+      return ['forward',d<29.48?'흰 선 사이에 앞범퍼를 멈추세요':'경사로를 통과하세요',meters(29.48-d)+' 앞 정지 구역']
+    case 3:
+      if(d<m.right+13)return ['turn','E 우측 지시등을 켜고 우회전하세요',meters(m.right-d)+' 앞 우회전']
+      return ['turn','Q 좌측 지시등을 켜고 좌회전하세요',meters(m.left-d)+' 앞 좌회전']
+    case 4:
+      if(e.locked)return ['forward','1 키로 D 전환 후 F 해제 · 우측 조향 출차']
+      if(e.confirmed)return ['check','F 주차브레이크를 채우세요']
+      if(c.gear==='R')return ['wheel',c.yaw>-.9?'오른쪽 끝까지 돌려 후진하세요':'바퀴를 펴고 노란 선에 차 뒤를 맞추세요']
+      return ['wheel',d<m.pivot-1?'하늘색 선에 뒷바퀴를 맞추세요 · C 시점':'정지 후 R 키로 후진 기어를 넣으세요']
+    case 5:
+      if(e.crossed||d>m.stop)return ['turn','좌회전 후 차로를 따라가세요']
+      return ['turn',e.signal==='green'?'Q 좌측 지시등을 켜고 좌회전하세요':'흰 정지선 앞에서 기다리세요',meters(m.stop-d-3.52)+' 앞 정지선']
+    case 6:return ['forward',e.clear?'왼쪽 굽은 길로 주행하세요':'돌발 안내에 대비하세요']
+    case 7:
+      if(d<m.accel)return ['forward','가속 시작선까지 20km/h 이하로 주행하세요',meters(m.accel-d)+' 앞 가속 시작']
+      return ['forward',e.peak<20?'20km/h 이상으로 가속하세요':'종료선 전에 20km/h 이하로 감속하세요',meters(m.decel-d)+' 남음']
+    default:return ['flag',e.finish?'이제 완전히 정지하세요':d>m.finish-28?'E 우측 지시등을 켜고 종료선을 통과하세요':'왼쪽 굽은 길을 따라가세요',meters(m.finish-d)+' 앞 종료선']
+  }
+}
+
+function html(id:string,txt:string){
+  const node=$(id)
+  if(node.dataset.html!==txt) {node.innerHTML=txt;node.dataset.html=txt}
+}
+export function initDash(){
+  $('cockpit').innerHTML=cockpit
+}
+export function hud(e:Exam,view:number){
+  const d=e.distance, c=e.car
+  const [kind,tip,more]=guide(e)
+  const urgent=e.activeAlert
+  const status=e.free?'자유주행':stages[e.stage]
+  $('drive').className=(view===0?'inside ':'')+(urgent?'urgent':'')
+  $('view').textContent=['운전석','3인칭','위에서 보기'][view]
+  html('direction',icon(kind))
+  $('direction').classList.toggle('flip',kind==='turn'&&(e.stage!==3||d>m.right+13))
+  html('stage',urgent?'돌발상황':status)
+  html('count',e.free?'연습용':pad(e.stage+1)+' / 09')
+  html('next',e.free?stages[e.stage]:more||(e.stage===4?'남은 시간 '+clock(120-e.time+e.parkAt):e.stage===8?'정지 후 결과 확인':'다음　'+stages[e.stage+1]))
+  html('tip',tip)
+  $('bar').style.width=Math.min(100,100*e.progress/m.finish)+'%'
+  const speed=Math.abs(c.v)*3.6
+  const allowed=d>=m.accel&&d<m.decel
+  const blink=e.time%1<.55
+  html('score',e.free?'채점 없음':e.score+'<small>점</small>')
+  html('time',e.free?icon('wheel')+' 연습용':icon('time')+clock(limit-e.time))
+  $('traveled').setAttribute('stroke-dasharray',Math.max(0,d)/length*1000+' 1000')
+  $('location').setAttribute('transform',`translate(${c.x},${c.z}) rotate(${c.yaw*180/Math.PI})`)
+  html('gear',c.gear)
+  html('speed',String(Math.round(speed)))
+  $('meter').classList.toggle('danger',speed>20&&!allowed)
+  $('rpm').style.strokeDasharray=Math.min(100,speed*3.2)+' 100'
+  $('wheel').style.transform='rotate('+c.steer*570+'deg)'
+  const flags=[c.ignition,c.belt,c.handbrake]
+  Array.from($('controls').children).forEach((node,i)=>node.classList.toggle('on',flags[i]))
+  Array.from($('signals').children).forEach((node,i)=>{
+    const on=c.hazard||i!==1&&c.signal===i-1
+    node.classList.toggle('on',on)
+    node.classList.toggle('blink',on&&blink)
+  })
+  Array.from($('gears').children).forEach((node,i)=>node.classList.toggle('on',c.gear==='PRND'[i]))
+  html('events',e.log.slice(-3).map(l=>`<div class="${e.time-l.at<4?'fresh':''}">${l.label}<b>−${l.points}</b></div>`).join(''))
+  let message=''
+  if(urgent) message=icon('warning')+' '+tip
+  else if(e.stage===5&&!e.crossed&&d<m.stop) message=`<i class="${e.signal}"></i>`+({red:'정지',green:'좌회전',yellow:'주의 · 정지'})[e.signal]
+  else if(e.stage===2&&d<40&&d>22) message= e.hillAt>=0?'정지 확인 · 출발':d<29.48?'정지 구역까지 '+meters(29.48-d):d<=35.48?'정지　Space':'정지 구역 통과'
+  else if(e.stage===4&&e.locked) message='주차 확인'
+  else if(c.gear==='R'&&view===0) message='후진 중 · C 키로 시점 전환'
+  else if(view===2&&e.stage===4) message='하늘색 점선 · 뒷바퀴 경로'
+  html('center',message)
+}
