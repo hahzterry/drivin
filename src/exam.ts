@@ -107,7 +107,7 @@ export class Exam {
     this.progress=this.free?a:Math.max(this.progress,a)
     const s=this.progress
     this.stage= !this.started&&this.readyAt<0?0:s<12?1:s<hill.end?2:s<m.park?3:s<m.exit?4:s<m.west?5:s<m.southTurn?6:s<m.decel?7:8
-    if(this.free) return
+    if(this.free&&this.stage!==4&&this.stage!==2) return
 
     const room=Math.min(...body.perimeter.map(margin))
     if(room<=.07&&!this.touching) {
@@ -127,7 +127,7 @@ export class Exam {
       this.penalty('overtime',true)
     }
     if(this.stage===2){
-      if(this.hillAt<0&&stopped&&bumper>=hill.stop&&bumper<=hill.limit) this.hillAt=this.time
+      if(this.hillAt<0&&stopped&&bumper>=hill.stop&&bumper<=hill.limit&&this.hillMax<=hill.limit) this.hillAt=this.time
       if(bumper>hill.limit&&this.hillAt<0) this.penalty('hillStop')
       if(bumper>=hill.stop||this.hillMax>0){
         this.hillMax=Math.max(this.hillMax,bumper)
@@ -148,7 +148,7 @@ export class Exam {
       }
       const inside=body.corners.every(inBay)
       if(inside&&c.v<-.01&&Math.min(...body.corners.slice(2).map(p=>p.x))>=bay.x+bay.line) this.reversing=true
-      if(!inside) this.reversing=false
+      if(!inside||Math.min(...body.corners.slice(2).map(p=>p.x))<bay.x+bay.line) this.reversing=false
       if(this.reversing&&stopped){
         this.confirmed=true
         if(c.handbrake) this.locked=true
@@ -169,7 +169,7 @@ export class Exam {
         if(this.waiting>=20) this.penalty('wait')
       }
     }
-    if(s>=m.surprise&&!this.clear) this.emergency(stopped)
+    if(!this.free&&s>=m.surprise&&!this.clear) this.emergency(stopped)
     if(accelerating) this.peak=Math.max(this.peak,speed)
     if(s>=m.decel&&this.peak<20) this.penalty('accel')
     if(s>=m.finish&&!this.finish){

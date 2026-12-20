@@ -57,12 +57,12 @@ export function createView(canvas:HTMLCanvasElement){
       const target=offset(c,1.25)
       camera.position.set(target.x,19,target.z)
       camera.rotation.set(-Math.PI/2,0,0,'YXZ')
-      camera.fov=53
+      camera.fov=T.MathUtils.radToDeg(2*Math.atan(.54/Math.min(1,aspect)))
     } else {
       const driver=view===0
-      const pos=offset(p,driver?1.48:-6.1,driver?-.348:0)
+      const pos=offset(p,driver?1.48:-7.25,driver?-.348:0)
       camera.position.set(pos.x,driver?y+1.235+pitch*1.48:Math.max(y,height(pos))+3.92,pos.z)
-      camera.rotation.set(driver?pitch-.075:-.325+pitch*.52,-p.yaw,0,'YXZ')
+      camera.rotation.set(driver?pitch-.075:-.352+pitch*.52,-p.yaw,0,'YXZ')
       camera.fov=driver?64:54
     }
     camera.updateProjectionMatrix()

@@ -138,7 +138,7 @@ function guide(e:Exam):[Icon,string,string?]{
   if(!c.belt)return ['wheel','B 키로 안전띠를 착용하세요']
   if(!c.ignition)return ['wheel','I 키를 눌러 시동을 거세요']
   if(c.handbrake&&e.stage!==4&&(e.started||c.gear==='D'&&c.signal===-1))return ['wheel','F 키로 주차브레이크를 해제하세요']
-  if(e.free&&d<12)return ['forward','W 가속　S 제동　A D 조향']
+  if(e.free&&(d<12||e.stage>=6))return ['forward','W 가속　S 제동　A D 조향']
   switch(e.stage){
     case 0:case 1:
       if(c.gear!=='D')return ['wheel','브레이크를 밟고 1 키로 D에 놓으세요']
@@ -146,7 +146,7 @@ function guide(e:Exam):[Icon,string,string?]{
       if(!e.started)return ['forward','브레이크를 놓고 천천히 출발하세요']
       return ['forward','시속 20km 이하로 주행하세요']
     case 2:
-      if(d>40)return ['forward','내리막에서 속도를 줄이세요']
+      if(d>=40)return ['forward','내리막에서 속도를 줄이세요']
       if(e.hillAt>=0)return ['forward','W 키로 경사를 올라가세요',back>.02?'밀림 '+back.toFixed(2)+'m':'정지 확인 · '+Math.ceil(30-e.time+e.hillAt)+'초']
       if(d>=29.48&&d<=35.48)return ['warning','정지 구역입니다. 완전히 멈추세요']
       return ['forward',d<29.48?'흰 선 사이에 앞범퍼를 멈추세요':'경사로를 통과하세요',meters(29.48-d)+' 앞 정지 구역']
@@ -154,9 +154,13 @@ function guide(e:Exam):[Icon,string,string?]{
       if(d<m.right+13)return ['turn','E 우측 지시등을 켜고 우회전하세요',meters(m.right-d)+' 앞 우회전']
       return ['turn','Q 좌측 지시등을 켜고 좌회전하세요',meters(m.left-d)+' 앞 좌회전']
     case 4:
-      if(e.locked)return ['forward','1 키로 D 전환 후 F 해제 · 우측 조향 출차']
-      if(e.confirmed)return ['check','F 주차브레이크를 채우세요']
-      if(c.gear==='R')return ['wheel',c.yaw>-.9?'오른쪽 끝까지 돌려 후진하세요':'바퀴를 펴고 노란 선에 차 뒤를 맞추세요']
+      if(e.locked){
+        if(c.gear!=='D')return ['forward','1 키로 D에 놓고 F 키로 브레이크를 푸세요']
+        if(c.handbrake)return ['forward','F 키로 주차브레이크를 해제하세요']
+        return ['forward',c.x>64?'점선을 따라 직진 후 우측으로 꺾으세요':'오른쪽으로 돌려 주행 차로에 합류하세요']
+      }
+      if(e.confirmed&&c.x>69.9)return ['check','F 주차브레이크를 채우세요']
+      if(c.gear==='R')return ['wheel',Math.cos(c.yaw)>.33?'오른쪽 끝까지 돌려 후진하세요':'바퀴를 펴고 노란 선에 차 뒤를 맞추세요']
       return ['wheel',d<m.pivot-1?'하늘색 선에 뒷바퀴를 맞추세요 · C 시점':'정지 후 R 키로 후진 기어를 넣으세요']
     case 5:
       if(e.crossed||d>m.stop)return ['turn','좌회전 후 차로를 따라가세요']
@@ -187,7 +191,7 @@ export function hud(e:Exam,view:number){
   $('direction').classList.toggle('flip',kind==='turn'&&(e.stage!==3||d>m.right+13))
   html('stage',urgent?'돌발상황':status)
   html('count',e.free?'연습용':pad(e.stage+1)+' / 09')
-  html('next',e.free?stages[e.stage]:more||(e.stage===4?'남은 시간 '+clock(120-e.time+e.parkAt):e.stage===8?'정지 후 결과 확인':'다음　'+stages[e.stage+1]))
+  html('next',e.free?stages[e.stage]:(!e.started&&e.readyAt>=0?'출발까지 '+clock(30-e.time+e.readyAt):more)||(e.stage===4?'남은 시간 '+clock(120-e.time+e.parkAt):e.stage===8?'정지 후 결과 확인':'다음　'+stages[e.stage+1]))
   html('tip',tip)
   $('bar').style.width=Math.min(100,100*e.progress/m.finish)+'%'
   const speed=Math.abs(c.v)*3.6
@@ -216,6 +220,7 @@ export function hud(e:Exam,view:number){
   else if(e.stage===5&&!e.crossed&&d<m.stop) message=`<i class="${e.signal}"></i>`+({red:'정지',green:'좌회전',yellow:'주의 · 정지'})[e.signal]
   else if(e.stage===2&&d<40&&d>22) message= e.hillAt>=0?'정지 확인 · 출발':d<29.48?'정지 구역까지 '+meters(29.48-d):d<=35.48?'정지　Space':'정지 구역 통과'
   else if(e.stage===4&&e.locked) message='주차 확인'
+  else if(e.stage===4&&c.gear==='R'&&c.x>=70&&c.x<72) message='정지　Space'
   else if(c.gear==='R'&&view===0) message='후진 중 · C 키로 시점 전환'
   else if(view===2&&e.stage===4) message='하늘색 점선 · 뒷바퀴 경로'
   html('center',message)

@@ -4,7 +4,7 @@ export type Gear = 'P'|'R'|'N'|'D'
 export type Command = Gear|'ignition'|'belt'|'handbrake'|'left'|'right'|'hazard'
 export type Input = { steer:number; gas:number; brake:number }
 export const idle = ():Input => ({ steer:0, gas:0, brake:0 })
-export const wheelbase=2.65, maxAngle=.59, front=3.52, rear=.92, side=.91
+export const wheelbase=2.65, maxAngle=Math.atan(wheelbase/4.5), front=3.52, rear=.92, side=.91
 export function vehicle(p:Pose) {
   return { ...p, v:0, steer:0, gear:'P' as Gear, ignition:false, belt:false, handbrake:true,
     signal:0, hazard:false, odometer:0, brake:0 }

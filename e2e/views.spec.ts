@@ -1,16 +1,22 @@
 import { expect,test,type Page } from '@playwright/test'
 import { PNG } from 'pngjs'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
 import type { Pilot } from './pilot'
 import type {} from '../src/main'
 
 declare global { interface Window { pilot: Pilot; seen:number[] } }
 
 const errors:string[]=[]
-test.beforeEach(async({page})=>{
+test.beforeEach(async({page},testInfo)=>{
   errors.length=0
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
-  await page.goto('/')
+  if(testInfo.title.includes('오프라인')){
+    await page.setViewportSize({width:390,height:844})
+    await page.context().setOffline(true)
+    await page.goto(pathToFileURL(resolve('dist/index.html')).href)
+  } else await page.goto('/')
   await page.waitForSelector('.ready')
 })
 test.afterEach(()=>expect(errors).toEqual([]))
@@ -28,6 +34,16 @@ async function capture(page:Page,name:string){
 }
 
 test('첫 화면과 자유주행 키보드 및 시점',async({page})=>{
+  const spread=await page.evaluate(()=>{
+    const c=document.createElement('canvas')
+    c.width=128;c.height=80
+    const g=c.getContext('2d')!
+    window.__exam.render()
+    g.drawImage(document.querySelector<HTMLCanvasElement>('#world')!,0,0,128,80)
+    const pixels=g.getImageData(0,0,128,80).data.filter((_,i)=>i%4===1)
+    return Math.max(...pixels)-Math.min(...pixels)
+  })
+  expect(spread).toBeGreaterThan(100)
   await capture(page,'home')
   await page.locator('#free').click()
   await page.keyboard.down('w')
@@ -89,3 +105,42 @@ for(const mistakes of [false,true]){
     }
   })
 }
+
+test('시험 지시 누락의 항목별 감점과 적색 신호위반 실격',async({page})=>{
+  await page.evaluate(()=>window.__exam.manual(true))
+  await page.locator('#exam').click()
+  for(const red of [false,true]){
+    const outcome=await page.evaluate(async redLight=>{
+      const src='/e2e/pilot.ts'
+      const {Pilot}=await import(src)
+      const pilot=new Pilot(false,!redLight,redLight)
+      const hook=window.__exam
+      const e=hook.read()
+      for(let i=0;i<60*480&&!e.done;i++) hook.step(pilot.drive(e,hook.press))
+      hook.render()
+      return {done:e.done,failure:e.failure,signal:e.signal,points:e.log.map(l=>l.points),codes:e.log.map(l=>l.code)}
+    },red)
+    expect(outcome.done).toBe(true)
+    if(red){
+      expect(outcome.signal).toBe('red')
+      expect(outcome.failure).toContain('신호위반')
+      await expect(page.locator('#result h2')).toHaveText('실격')
+    }else{
+      expect(outcome.failure).toBe('')
+      expect(outcome.codes).toEqual(['gear','start','hillStop','right','left','parkTime','confirm','junction','wait','brake','hazard','restart','accel','end'])
+      expect(outcome.points).toEqual([5,5,10,5,5,10,10,5,5,10,10,10,10,5])
+      await page.locator('#retry').click()
+    }
+  }
+})
+
+test('오프라인 단일 HTML과 작은 화면의 운전 버튼',async({page})=>{
+  await page.screenshot({path:'screenshots/mobile.png'})
+  await page.locator('#exam').click()
+  await expect(page.locator('#stage')).toHaveText('기본조작')
+  await page.locator('[data-code="KeyB"]').click()
+  await page.locator('[data-code="KeyI"]').click()
+  await expect(page.locator('#stage')).toHaveText('출발')
+  await expect(page.locator('#touch')).toBeVisible()
+  await page.screenshot({path:'screenshots/mobile-drive.png'})
+})
