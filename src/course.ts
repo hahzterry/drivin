@@ -1,4 +1,4 @@
-// Metres, X east, Z south. Heading is clockwise from north.
+ Metres, X east, Z south. Heading is clockwise from north.
 export type Point = { x: number; z: number }
 export type Pose = Point & { yaw: number }
 export const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(n, max))
