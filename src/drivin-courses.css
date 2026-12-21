@@ -1,0 +1,105 @@
+/* DRIVIN.COURSES Highway Amber training extension. Scoped to avoid original HUD conflicts. */
+#drivin-training-dialog {
+  --dc-bg:#111820;--dc-panel:#202a35;--dc-amber:#ffb800;--dc-line:#425160;
+  color:#fff;background:var(--dc-bg);font-family:Inter,Arial,sans-serif;
+  border:1px solid var(--dc-line);border-top:4px solid var(--dc-amber);
+  padding:0;box-shadow:0 15px 65px #0009;touch-action:pan-y;max-width:none;
+}
+#drivin-training-dialog::backdrop{background:#080d12de;backdrop-filter:blur(6px)}
+#drivin-training-dialog button{font-family:Barlow,Arial,sans-serif;font-weight:750;letter-spacing:0;min-height:44px;touch-action:manipulation}
+#drivin-training-dialog button:focus-visible{outline:3px solid var(--dc-amber);outline-offset:3px}
+#drivin-training-dialog .dc-gold,#drivin-training-dialog .dc-outline{padding:9px 15px;border-radius:7px}
+#drivin-training-dialog .dc-gold{background:var(--dc-amber);color:#111820}
+#drivin-training-dialog .dc-outline{background:#18222c;border:1px solid #64748b;color:white}
+#drivin-training-dialog .dc-wordmark{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(19px,3vw,32px);font-weight:900;font-style:italic;white-space:nowrap}
+#drivin-training-dialog .dc-wordmark span{color:var(--dc-amber)}
+#drivin-training-dialog.dc-menu{width:min(1120px,95vw);max-height:92dvh;overflow:auto;border-radius:16px}
+.dc-menu-content{padding:clamp(16px,3vw,36px)}
+#drivin-training-dialog .dc-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#drivin-training-dialog .dc-menu-title{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(36px,6vw,68px);font-weight:900;margin:24px 0 8px;line-height:.95;transform:none;color:#fff}
+#drivin-training-dialog .dc-intro{color:#cbd5e1;font-size:15px;margin:0 0 22px}
+.dc-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#drivin-training-dialog .dc-card{display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;text-align:left;gap:0;padding:0;min-width:0;border:1px solid var(--dc-line);border-radius:11px;overflow:hidden;background:var(--dc-panel);color:#f5f3ed;font-family:Inter,Arial,sans-serif}
+#drivin-training-dialog .dc-card:hover{border-color:var(--dc-amber);transform:none}
+.dc-thumb{height:104px;display:grid;place-items:center;background:#323b40;background-image:repeating-linear-gradient(45deg,#ffffff07 0px,#ffffff07 1px,transparent 1px,transparent 8px);border-bottom:1px solid #41515e}
+.dc-thumb svg{height:90px;width:auto}
+.dc-card-copy{display:flex;flex-direction:column;gap:8px;padding:14px;flex:1}
+.dc-difficulty,.dc-level{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--dc-amber)}
+.dc-card-copy strong{font-family:Barlow,Arial,sans-serif;font-size:21px;line-height:1.1}
+.dc-card-copy>span:not(.dc-difficulty):not(.dc-card-play){font-size:12px;color:#bdc9d5;line-height:1.4;font-weight:500}
+.dc-card-copy ul{margin:0;padding-left:18px;font-size:11px;line-height:1.5;color:#d0dae3;font-weight:400}
+.dc-card-play{margin-top:auto;padding-top:12px;font-size:12px;font-weight:800;color:var(--dc-amber)}
+#drivin-training-dialog .dc-footer{display:flex;align-items:center;gap:16px;margin-top:23px}
+#drivin-training-dialog .dc-footer p{font-size:12px;color:#aab8c7;margin:0}
+#drivin-training-dialog.dc-game{inset:0;width:100vw;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;overflow:hidden;touch-action:none}
+.dc-playfield{position:absolute;inset:0;background:#111820;overflow:hidden}
+#dc-world{position:absolute;inset:0;width:100%;height:100%;display:block}
+#drivin-training-dialog .dc-game-header{position:absolute;inset:max(10px,env(safe-area-inset-top)) 12px auto;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.dc-nav{display:flex;gap:5px}
+#drivin-training-dialog .dc-nav button{font-size:12px;padding:6px 10px;min-height:40px}
+.dc-task{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 48px);left:12px;width:min(340px,60vw);padding:12px;border:1px solid #425160;border-left:4px solid #ffb800;border-radius:9px;background:#111820ed}
+.dc-task h2{font-family:Barlow,Arial,sans-serif;font-size:clamp(18px,2.2vw,24px);margin:4px 0;font-weight:800;line-height:1.15}
+#drivin-training-dialog .dc-task p{margin:0;font-size:13px;color:#fff;line-height:1.38}
+.dc-stats{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 48px);right:12px;display:flex;gap:10px;padding:9px;background:#111820ed;border:1px solid #425160;border-radius:9px}
+.dc-stats>div{display:flex;flex-direction:column;gap:3px;align-items:center}
+.dc-stats span{font-size:9px;color:#cbd5e1;letter-spacing:.1em}
+.dc-stats strong{font-family:Rajdhani,Arial,sans-serif;font-size:23px;font-variant-numeric:tabular-nums}
+#dc-score{color:#ffb800}
+.dc-event{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 162px);left:12px;max-width:65vw;font-size:12px;background:#751f25;color:#ffe8e8;border-left:4px solid #ff8181;padding:8px 10px;border-radius:5px}
+.dc-event:empty{display:none}
+.dc-dashboard{position:absolute;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 73px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:8px;border-radius:12px;border:1px solid #425160;background:#111820ed}
+.dc-gear-controls,.dc-signal-controls{display:flex;gap:4px}
+#drivin-training-dialog .dc-gear-controls button,#drivin-training-dialog .dc-signal-controls button{width:40px;height:44px;border-radius:5px;background:#303e4d;border:1px solid #64748b;font-size:17px;color:#fff}
+#drivin-training-dialog .dc-gear-controls .dc-active,#drivin-training-dialog .dc-signal-controls .dc-active{background:#ffb800;color:#111820;border-color:#ffe097}
+.dc-meter{display:flex;align-items:baseline;gap:4px;padding:0 8px;white-space:nowrap}
+.dc-meter strong{font-family:Rajdhani,Arial,sans-serif;font-size:36px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.dc-meter small{font-size:10px;color:#cbd5e1}
+#dc-gear{color:#ffb800;font-weight:800;margin-left:5px}
+.dc-speed-warning{color:#ff8181}
+.dc-pedals{position:absolute;bottom:max(13px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px}
+#drivin-training-dialog .dc-pedals button{width:clamp(58px,15vw,100px);height:60px;padding:5px;border:1px solid #64748b;background:#1b2530ed;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;font-size:20px;color:#fff;transform:none}
+#drivin-training-dialog .dc-pedals button:nth-child(3){margin-left:auto;background:#a72d35;font-size:15px;border-color:#e07272}
+#drivin-training-dialog .dc-pedals button:last-child{background:#ffb800;color:#111820;font-size:15px;border-color:#ffd15c}
+#drivin-training-dialog .dc-pedals .dc-pressed{box-shadow:inset 0 0 0 3px #fff;transform:scale(.96)}
+.dc-key-help{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:10px;max-width:37%;line-height:1.3;text-align:center;background:#111820c7;padding:3px 6px}
+.dc-overlay{position:absolute;inset:0;background:#080d12d9;display:grid;place-items:center;z-index:8;padding:15px;touch-action:pan-y}
+.dc-overlay-card{width:min(470px,100%);max-height:90dvh;overflow:auto;text-align:center;border-radius:14px;border:1px solid #425160;border-top:4px solid #ffb800;background:#1B2530;padding:24px}
+.dc-overlay-card h2{font-family:"Barlow Condensed",Impact,sans-serif;font-size:39px;font-weight:900;margin:0 0 10px}
+.dc-result-score{font-family:Rajdhani,Arial,sans-serif;color:#ffb800;font-size:68px;line-height:1;font-weight:700}
+.dc-result-score small{font-size:22px;color:#cbd5e1}
+.dc-overlay-card ul{text-align:left;list-style:none;padding:0;line-height:1.4}
+.dc-overlay-card li{display:flex;justify-content:space-between;border-bottom:1px solid #425160;padding:9px;font-size:13px;gap:9px}
+.dc-overlay-card li strong{color:#ff8181;white-space:nowrap}
+.dc-overlay-actions{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.dc-note{font-size:11px!important}
+@media(max-width:850px){.dc-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+  .dc-card-grid{grid-template-columns:1fr}
+  #drivin-training-dialog.dc-menu{width:calc(100vw - 20px);max-height:94dvh}
+  #drivin-training-dialog .dc-card{flex-direction:row}
+  .dc-thumb{width:100px;height:auto;border:0;border-right:1px solid #425160;flex-shrink:0}
+  .dc-thumb svg{width:94%;height:auto}
+  .dc-card-copy{padding:11px}
+  #drivin-training-dialog .dc-footer{align-items:stretch;flex-direction:column}
+  #drivin-training-dialog .dc-wordmark{font-size:22px}
+  #drivin-training-dialog .dc-nav button{padding:5px 7px;font-size:11px}
+  .dc-task{width:calc(100vw - 126px)}
+  .dc-stats{gap:5px;padding:7px}
+  .dc-stats strong{font-size:20px}
+  .dc-key-help{display:none}
+  .dc-dashboard{gap:5px;padding:6px}
+  #drivin-training-dialog .dc-gear-controls button,#drivin-training-dialog .dc-signal-controls button{width:36px}
+  .dc-meter{padding:0 4px}
+  .dc-meter strong{font-size:30px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .dc-dashboard{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 61px);gap:5px}
+  .dc-key-help{display:none}
+  #drivin-training-dialog .dc-pedals button{height:48px;width:65px}
+  .dc-task{width:min(260px,44vw);padding:9px}
+  .dc-task h2{font-size:17px}
+  #drivin-training-dialog .dc-task p{font-size:11px}
+  .dc-event{top:147px}
+}
+@media(prefers-reduced-motion:reduce){#drivin-training-dialog *{transition:none!important;animation:none!important}}
+@media(max-width:390px){#free .dc-course-icon{display:none}}

@@ -4,6 +4,7 @@ import { createView } from './scene'
 import { Exam, tick } from './exam'
 import { idle, type Command, type Input } from './car'
 import { $, hud, icon, initDash, layout, result } from './ui'
+import './drivin-courses.mjs'
 
 /* =========================================================
    DRIVIN.COURSES
