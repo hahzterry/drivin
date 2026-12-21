@@ -1,95 +1,204 @@
-# 장내 기능시험 시뮬레이터
+# DRIVIN.COURSES
 
-2종 보통 자동변속기 차량으로 가상의 시험장을 한 바퀴 주행하는 **비공식 연습용** 웹 앱입니다. 조작 순서와 감점 원인을 익히는 데 사용합니다. 실제 시험장이나 공공기관과 관계가 없으며, 합격 결과는 실제 시험의 합격을 보장하지 않습니다.
+**PLAY. PRACTICE. PASS.**
 
-![시뮬레이터 시작 화면](screenshots/home.png)
+A free-to-play, browser-based 3D driving practice simulator for learners who want to become more familiar with vehicle controls and common driving maneuvers before getting behind the wheel.
 
-## 실행 방법
+[Start driving at drivin.courses](https://drivin.courses/)
 
-WebGL 2를 지원하는 브라우저와 Node.js 22.12 이상을 권장합니다. 프로젝트 폴더에서 실행합니다.
+![DRIVIN.COURSES 3D driving simulator](screenshots/home.png)
 
-```sh
-npm install && npm run dev
+## About DRIVIN.COURSES
+
+DRIVIN.COURSES brings interactive driving practice to desktop and mobile browsers. Practice with an automatic-transmission vehicle, explore a virtual training facility, and review your simulated performance using immediate feedback, scores and recorded mistakes.
+
+The full driving challenge uses an adapted closed-course simulation originally developed for a Korean driving skills test. The expanded practice arenas focus on maneuvers familiar to U.S. learners. Neither is an official DMV, DDS or other licensing-agency examination. Rules and test requirements vary by state, and a passing simulator score does not guarantee a real-world passing result. This application does not replace supervised driving, professional instruction or a state driver handbook.
+
+## Practice courses
+
+The DRIVIN training-course expansion provides the following options when installed:
+
+| Course | Practice objective |
+| --- | --- |
+| Basic Vehicle Control | Start, accelerate, steer, brake and come to a complete stop. |
+| Reverse Parking | Reverse into a marked perpendicular parking space. |
+| Parallel Parking | Position the vehicle between two parked vehicles. |
+| Four-Way Stop | Stop, wait for scripted traffic to clear and cross an intersection. |
+| Three-Point Turn | Reverse direction within a marked training area. |
+| Highway Merging | Practice speed control, signaling and joining traffic on a low-speed simulated ramp. |
+| Full Driving Challenge | Complete the original nine-stage closed-course skills challenge. |
+| Free Drive | Explore the original course without scoring or disqualification. |
+
+New practice scenarios use illustrative scores and simulated failure conditions. Best scores in the added arenas are stored locally in the browser when supported. The low-speed merge arena is not a real highway-speed assessment.
+
+## Features
+
+- Interactive Three.js driving environment and automatic-transmission controls.
+- Driver, third-person and overhead camera views.
+- Keyboard and on-screen touch controls.
+- Seat belt, ignition, gear selection, parking brake and direction indicators.
+- Parking trajectory guides, simulated traffic lights, elevation changes and hazard prompts.
+- Timed assessments with point deductions, results and feedback.
+- Responsive interface with DRIVIN.COURSES branding.
+
+## Getting started
+
+Use a browser with WebGL 2 support. Node.js 22.12 or later is recommended for local development.
+
+```bash
+npm install
+npm run dev
 ```
 
-터미널에 표시되는 로컬 주소로 접속합니다. 개발 서버는 터미널에서 Ctrl+C로 종료합니다.
+Open the local URL printed by Vite. Stop the development server with Ctrl+C.
 
-- **바로 운전**을 선택하면 시동과 안전띠를 켜고 D에 놓은 상태로 시작합니다. 채점과 실격 없이 주행합니다. 평지에서 브레이크를 놓으면 천천히 움직입니다.
-- **기능시험 시작**을 선택하면 P와 주차브레이크가 걸린 상태에서 시작합니다. B로 안전띠를 착용하고 I로 시동을 겁니다. 브레이크를 밟고 1, Q, F 순으로 조작한 뒤 출발합니다.
-- **오프라인 실행**은 `npm run build` 후 `dist/index.html`을 브라우저에서 열면 됩니다. 이 파일 한 개에 Three.js, 글꼴, 스타일과 소스 코드가 들어갑니다. 배포할 때도 같은 파일만 복사합니다.
+### Production build
 
-## 조작 키
+```bash
+npm run build
+npm run preview
+```
 
-| 키 | 기능 |
+The production output is generated in `dist/`. The original project supports a single-file build that can be opened directly from disk; offline functionality depends on the current build configuration and whether external fonts or other network resources have been introduced.
+
+### Deploy to Vercel
+
+Import the Git repository as a Vite project and use:
+
+| Setting | Value |
 | --- | --- |
-| W / ↑ | 가속합니다. R에서는 후진합니다. |
-| S / ↓ / Space | 브레이크를 밟습니다. |
-| A / D 또는 ← / → | 좌우로 조향합니다. 놓으면 중앙으로 돌아옵니다. |
-| P / R / N / 1 | 정차 후 주차 / 후진 / 중립 / 전진 기어를 선택합니다. 오른쪽 조향에 D를 쓰므로 전진은 숫자 1을 사용합니다. |
-| Q / E | 좌측 / 우측 방향지시등을 켭니다. 같은 키로 끕니다. |
-| H | 비상점멸등을 켜거나 끕니다. |
-| B / I / F | 안전띠 / 시동 / 주차브레이크를 전환합니다. |
-| C | 운전석, 3인칭, 위에서 보기 순으로 전환합니다. |
-| M | 효과음을 켜거나 끕니다. 기본값은 음소거입니다. |
-| Esc | 조작법을 열어 주행과 시간을 멈추거나 다시 시작합니다. 결과 화면에서는 처음으로 돌아갑니다. |
+| Framework preset | Vite |
+| Install command | `npm install` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node.js | 22.x or another supported version satisfying project requirements |
 
-화면의 계기판과 기어 버튼으로도 조작할 수 있습니다. 작은 화면과 터치 기기에서는 좌우 조향, 제동, 가속 버튼을 제공합니다. 주행 중 처음으로 돌아가는 집 모양 버튼을 누르면 진행 상황이 초기화됩니다.
+No application server or API credentials are required for the original simulator and standalone training arenas. Verify the production build and test each mode before deployment.
 
-## 코스와 주행 요령
+## Controls
 
-출발 위치부터 종료선까지 중심선을 따라 약 583m를 주행합니다. 직각 주차와 T자 코스는 같은 주차 과제를 뜻하므로 두 이름을 함께 표시하고 한 번만 채점합니다.
+| Keyboard | Action |
+| --- | --- |
+| W / Up arrow | Accelerator (reverse motion when R is selected). |
+| S / Down arrow / Space | Brake. |
+| A / D or Left / Right arrows | Steer left or right; release to return toward center. |
+| P / R / N / 1 | Park / Reverse / Neutral / Drive. Use 1 for Drive because D steers right. |
+| Q / E | Toggle left / right turn signal. |
+| H | Toggle hazard lights. |
+| B | Toggle seat belt. |
+| I | Toggle ignition. |
+| F | Toggle parking brake. |
+| C | Cycle camera views. |
+| M | Toggle sound in the original course (muted by default). |
+| Esc | Pause/open controls, resume as available, or use the result-screen return behavior. |
 
-1. **기본조작**을 마치고 **출발**합니다. 안전띠와 시동이 모두 켜지면 출발 지시 시간이 흐릅니다. 출발할 때 좌측 지시등을 켜고 차로에 진입한 뒤 끕니다.
-2. **경사로**의 흰 선 두 개 사이에 앞범퍼를 맞추고 3초간 완전히 멈춥니다. 정지 확인 후 30초 이내에 앞범퍼가 정상부에 도달하도록 가속합니다. 오르막 12.5%, 정상부 4m, 내리막 8%를 적용합니다. D에서도 브레이크를 놓으면 뒤로 밀립니다.
-3. **좌우회전** 표지를 따라 우회전한 뒤 좌회전합니다. 굽은 길을 따라갈 때는 속도를 낮추고 조향 키를 짧게 누릅니다.
-4. **직각 주차(T자 코스)**에서는 C를 두 번 눌러 위에서 봅니다. 차로 중앙을 따라가다 뒷바퀴를 하늘색 가로선에 맞춥니다. 정지 후 R을 선택하고 오른쪽 끝까지 조향한 뒤 천천히 후진합니다. 점선은 권장 경로이고 두 개의 녹색 선은 조향 각도에 따른 뒷바퀴 예상 궤적입니다. 차체가 주차칸과 나란해지면 핸들을 풀고 뒷바퀴가 노란 확인선에 닿으면 멈춥니다. F로 주차브레이크를 채워 확인을 받은 뒤 D로 바꾸고 주차브레이크를 풉니다. 들어온 경로를 되짚어 우측으로 조향해 나갑니다.
-5. **신호 교차로**에서 황색과 적색에는 흰 정지선 전에 멈춥니다. 녹색에는 좌측 지시등을 켜고 좌회전합니다. 신호는 적색 10초, 녹색 9초, 황색 3초로 반복합니다.
-6. **돌발상황** 경고가 나오면 2초 안에 완전히 멈춥니다. 정지 후 3초 안에 H를 누르고 해제 지시가 나올 때까지 2초간 정차합니다. H를 다시 눌러 비상등을 끄고 출발합니다.
-7. **가속** 시작선부터 40m 안에서 20km/h 이상을 기록하고 구간이 끝나기 전에 20km/h 이하로 감속합니다.
-8. **종료** 직전 우측 지시등을 켜고 뒷바퀴가 종료선을 지난 후 정지합니다. 결과 창에서 점수와 시간별 감점 내역을 확인하고 다시 응시할 수 있습니다.
+The original dashboard also provides clickable switches and gear controls. The mobile interface offers touch steering, accelerator and brake buttons. Available controls may differ in the independent practice arenas.
 
-## 감점 및 실격 기준
+### Starting the original challenge
 
-100점에서 시작하며 **실격 없이 완주하고 80점 이상**이면 합격합니다. 실격은 점수보다 우선합니다. 80점 아래로 떨어져도 실격 전까지 계속 연습할 수 있습니다.
+1. Enter the **Start Test** mode.
+2. Fasten the seat belt with B and switch on the ignition with I.
+3. Hold the brake and select Drive with 1.
+4. Signal left with Q, release the parking brake with F, and follow the on-screen instructions.
+5. Drive smoothly and review the feedback at the end of the simulated course.
 
-[도로교통법 시행규칙 별표 23의 시험 방법](https://law.go.kr/flDownload.do?bylClsCd=110201&flSeq=164337223&gubun=#page=6), [별표 24 제2호의 보통면허 채점기준](https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=161811839#page=3), [안전운전 통합민원의 실격기준](https://www.safedriving.or.kr/dtGuide/selectDtGuide09.do?menuCd=MN-PO-1115)을 참고합니다. 이전 프로젝트 `parking-master-webasm`의 README와 `src/exam_rules.h`에서는 점수와 시간 기준만 참고했습니다.
+This sequence describes the simulator controls, not a complete real-world vehicle startup checklist.
 
-| 항목 | 앱의 판정 | 적용 기준과 차이 |
-| --- | --- | --- |
-| 기본조작 | 출발 지시 후 5초 경과 시 D 미선택 5점 감점 | 기어 조작만 고정 과제로 사용합니다. 5초는 참고 파일의 값입니다. |
-| 안전띠 | 미착용 상태로 움직이거나 준비 완료 후 해제하면 실격 | 앱에서는 시험 화면에 들어온 뒤 착용할 시간을 제공합니다. |
-| 출발 | 좌측 지시등 누락 5점, 20초 초과 5점 감점, 30초 초과 실격 | 0.4m 전진을 출발로 봅니다. 보통면허의 30초 실격 전에 연습용 20초 감점을 추가합니다. |
-| 차선과 연석 | 접촉 1회당 15점 감점, 큰 코스 이탈은 실격 | 실제 시험의 바퀴 연석 접촉은 실격입니다. 앱은 연석과 차선 접촉을 같은 감점으로 처리합니다. |
-| 속도 | 가속구간 밖에서 20km/h 초과 시마다 3점 감점 | 한 번 초과한 동안에는 중복 감점하지 않습니다. |
-| 경사로 | 정지 누락 또는 3초 미만 10점, 50cm 이상 밀림 10점 감점 | 실제 시험에서 정지하지 않고 통과하면 실격입니다. 앱은 정지 실패 후에도 연습을 계속합니다. |
-| 경사로 실격 | 1m 이상 밀리거나 정지 확인 후 30초 초과 시 실격 | 50cm 감점 뒤에도 밀린 거리를 계속 계산합니다. |
-| 좌우회전 | 지정된 우회전과 좌회전에서 지시등 누락 시 각각 5점 감점 | 연결 도로의 굽은 부분은 별도 과제로 세지 않습니다. |
-| 직각 주차(T자 코스) | 검지선 접촉마다 10점, 120초 초과마다 10점 감점 | 주차 구간에 들어온 때부터 나갈 때까지 측정합니다. |
-| 주차 확인 | 후진 확인선 미진입 10점 또는 확인 후 주차브레이크 미작동 10점 감점 | 실제 시험에서 확인선 미접촉은 실격입니다. 앱은 차체 네 모서리가 칸 안에 있고 뒷바퀴 둘이 확인선에 닿거나 넘어선 상태로 정지해야 진입을 인정합니다. |
-| 신호 교차로 | 황색·적색에 앞범퍼가 정지선을 넘으면 실격, 좌측 지시등 누락 5점, 진입 후 연속 20초 정차 5점 감점 | 녹색 진입 이후의 신호 변경은 위반으로 잡지 않습니다. |
-| 돌발상황 | 정지 2초 초과, 정지 후 비상등 3초 초과, 해제 전 출발 또는 비상등을 켠 채 출발에 각각 10점 감점 | 경고 위치를 고정하고 해제 대기를 2초로 정합니다. |
-| 가속 | 최고 속도 20km/h 미만이면 10점 감점 | 자동변속 차량이므로 별도 수동 변속은 요구하지 않습니다. 목표 속도에 정확히 도달해도 인정합니다. |
-| 종료 | 우측 지시등 누락 5점 감점 | 종료선 통과 후 정지해야 결과를 표시합니다. |
-| 시동과 시간 | 출발 후 시동을 끌 때마다 5점, 지정시간 초과 5초마다 3점 감점 | 전체 시간은 600초입니다. 신호 대기 중에는 지정시간 차감만 멈춥니다. |
+The original Free Drive mode starts with the ignition and seat belt enabled, Drive selected and the parking brake released. Automatic creep can move the virtual car when the brake is released.
 
-[별표 23의 지정시간 산식](https://law.go.kr/flDownload.do?bylClsCd=110201&flSeq=164337223&gubun=#page=11)에 따라 583.25m를 시속 15km로 달리는 시간에 경사로·돌발 40초, 주차 120초, 장치 조작 300초를 더해 초 단위로 반올림합니다. 참고 파일의 520초는 고정값이므로 사용하지 않습니다. 정지선 전방 5m 이내에 멈춰 황색·적색을 기다리는 시간은 제외합니다.
+## Original full driving challenge
 
-## 테스트와 디버깅
+The original closed-course route covers approximately 583 meters (0.36 miles) before the finish. Its nine stages are basic controls, departure, hill, left/right turns, perpendicular parking, signalized intersection, simulated emergency, acceleration and finish.
 
-```sh
+The following are **simulator-specific objectives**, not U.S. road-test instructions:
+
+1. **Basic controls and departure:** Complete the startup sequence and use the required departure signal.
+2. **Hill:** Stop the front bumper between the marked lines for three seconds. After the stop is recognized, reach the crest within 30 seconds. The virtual incline is 12.5%, the crest is 4 meters long, and the descent is 8%. The model permits rollback when the brake is released.
+3. **Turns:** Complete the designated right and left turns, using the appropriate indicators.
+4. **Perpendicular (T-course) parking:** Use the overhead camera to line up the rear wheels with the turquoise reference line. Select Reverse while stopped, follow the suggested dashed path, align within the bay and stop with the rear wheels reaching the yellow confirmation line. Engage the parking brake for confirmation; then select Drive and release the brake to exit.
+5. **Signalized intersection:** Stop before the simulated line when required; proceed on green with the prescribed left signal. The virtual light cycles through red (10 seconds), green (9 seconds) and yellow (3 seconds).
+6. **Simulated emergency:** Respond to the alert by stopping within two seconds, toggling hazards within three seconds of the stop, waiting for the release instruction and switching hazards off before continuing.
+7. **Acceleration:** Within the marked 40-meter section, reach at least 20 km/h (approximately 12.4 mph), then slow to the simulated limit before leaving the section.
+8. **Finish:** Activate the required right signal, cross the finish line, stop and review your results.
+
+## Scoring and simulated disqualification
+
+The original challenge starts at 100 points. A simulated pass requires completing the course with at least 80 points and without a disqualification. A disqualification overrides the numerical score.
+
+| Evaluation | Original simulator treatment |
+| --- | --- |
+| Gear selection | 5-point deduction if Drive is not selected within 5 seconds of the ready state. |
+| Seat belt | Disqualification for movement without a belt or removing it after readiness. |
+| Departure | Missing required signal: 5 points; delay beyond 20 seconds: 5 points; delay beyond 30 seconds: disqualification. |
+| Lane/curb contact | 15 points per separate contact; substantial course departure disqualifies. |
+| Speed | 3 points for each new excess-speed event above 20 km/h outside the acceleration section. |
+| Hill stop | Missing the stop or failing to hold it long enough: 10 points. |
+| Hill rollback | At least 0.5 meters: 10 points; at least 1 meter: disqualification. |
+| Hill departure | Disqualification if the crest is not reached within the required 30-second period after the confirmed hill stop. |
+| Designated turns | 5 points each for missing the required left or right signal. |
+| Parking boundary/time | 10 points per separate detection-line contact or each exceeded 120-second interval. |
+| Parking verification | 10 points for missing the reverse confirmation, or 10 points for failing to engage the parking brake after confirmation. |
+| Intersection | Crossing the simulated stop line on red or yellow disqualifies; missing the left signal or continuous stopping in the intersection for 20 seconds each costs 5 points. |
+| Simulated emergency | 10 points each for delayed stopping, delayed hazards or premature/incorrect restart. |
+| Acceleration | 10 points for failing to reach the target speed. |
+| Finish | 5 points for missing the right signal. |
+| Ignition and time | 5 points each time the ignition is switched off after departure; 3 points per additional five seconds beyond the designated time limit. |
+
+The original nominal time limit is approximately 600 seconds. It derives from the closed-course length, a reference speed of 15 km/h, and allocated hill/emergency, parking and control-task time. Waiting while stopped near the signal under the original red/yellow waiting conditions is excluded from the elapsed scoring time.
+
+The original physical model and thresholds use SI units internally. Approximate imperial equivalents are provided for U.S. readers without changing those thresholds.
+
+The original project documentation cited the following Korean test materials for inspiration. They are retained as historical development references, not as verified current regulations or requirements for any U.S. state:
+
+- [Original test-method reference, Appendix 23](https://law.go.kr/flDownload.do?bylClsCd=110201&flSeq=164337223&gubun=#page=6)
+- [Original scoring reference, Appendix 24](https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=161811839#page=3)
+- [Original disqualification reference](https://www.safedriving.or.kr/dtGuide/selectDtGuide09.do?menuCd=MN-PO-1115)
+- [Original time-limit calculation reference](https://law.go.kr/flDownload.do?bylClsCd=110201&flSeq=164337223&gubun=#page=11)
+
+The upstream documentation also credits the earlier `parking-master-webasm` project's README and `src/exam_rules.h` for scoring and timing reference values.
+
+## Development and testing
+
+```bash
 npm test
 npm run build
 npm run test:e2e
 ```
 
-- `npm test`로 Vitest의 차량 물리, 판정 경계, 연속 주행 테스트를 실행합니다. `src/exam.ts`는 브라우저나 Three.js 없이도 작동합니다.
-- `npm run test:e2e`가 타입 검사와 빌드를 수행한 뒤 Playwright의 webServer로 127.0.0.1의 4317 포트에 Vite를 띄우고 종료합니다. 포트가 사용 중이면 다른 서버를 재사용하지 않습니다.
-- Playwright와 @playwright/test를 1.64.1로 고정합니다. 기존 Chromium 1248 캐시가 필요합니다. 브라우저를 새로 받지 않으며 헤드리스 모드에서 `--use-angle=swiftshader --enable-unsafe-swiftshader --mute-audio`를 사용합니다.
-- 자유주행은 실제 키보드 이벤트로 확인합니다. 시험은 `e2e/pilot.ts`의 경로 추종기가 차량 위치와 속도를 읽고 스위치, 조향, 가속, 제동만 입력합니다. 한 프레임은 1/60초입니다. 렌더링을 일부 생략해도 물리와 판정은 모든 프레임에 적용합니다. 위치나 점수를 바꾸지 않습니다.
-- 정상 주행 100점과 실수 주행 67점을 확인합니다. 후자는 출발 지시등 5점, 과속 3점, 경사로 밀림 10점, 차선 접촉 15점의 순서와 감점 폭까지 검사합니다. 추가로 14개 누락·지연 항목을 검사하는 완주와 적색 신호위반 실격을 재현합니다.
-- 브라우저 콘솔 오류, 처리되지 않은 예외, WebGL 색상 범위, 주요 캡처의 픽셀 분산을 검사합니다. 네트워크를 끊은 환경에서 빌드 파일을 직접 열고 작은 화면의 버튼과 안전띠 해제 실격도 확인합니다. 캡처는 [screenshots](screenshots/)에 저장합니다.
+The original project uses Vitest for physics and scoring checks and Playwright for end-to-end browser tests. Its original E2E configuration used a local Vite server on port 4317, headless Chromium and software-rendered WebGL. Consult the repository's current `package.json`, `playwright.config.ts` and installed browser versions for actual requirements.
 
-주행 화면에서 `window.__exam.read()`로 현재 차량, 과제, 시간, 점수, 로그를 조회합니다. 다음 예시는 바로 운전 모드에서 자동 시간 진행을 잠시 멈추고 입력을 주입합니다.
+If the optional training-engine tests are present in `tests/`, run:
+
+```bash
+node --test tests/training-engine.test.mjs
+```
+
+Keep a single test directory convention; update the command to match the file location if your copy of the extension uses `test/` instead.
+
+### Test coverage in the original project
+
+- Vehicle behavior, parking and scoring boundaries.
+- Simulated full-course completion and deductions.
+- Red-signal violations and seat-belt disqualification.
+- Real keyboard events for Free Drive and input-driven automated course runs.
+- WebGL output, browser errors, screenshots, mobile controls and original offline-build behavior.
+
+The original automated pilot issues steering, pedal and switch inputs at a fixed 60 Hz simulation rate rather than directly editing its score or vehicle position. Original tests included expected 100-point and 67-point outcomes. These historical expectations should be revalidated after localizing the interface or changing the training engine.
+
+### Regenerate screenshots
+
+Update any E2E selectors that still expect Korean text, then run:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+The original `e2e/views.spec.ts` writes screenshots into `screenshots/`. Replace the old captures with updated DRIVIN-branded images and review them before publishing the repository.
+
+### Simulator debugging
+
+The original course exposes a developer interface through `window.__exam`. Example from a running original Free Drive session:
 
 ```js
 const sim = window.__exam
@@ -102,12 +211,63 @@ console.log(sim.read().car, sim.read().log)
 sim.manual(false)
 ```
 
-시점 번호는 운전석 0, 3인칭 1, 위에서 보기 2입니다. 조향은 왼쪽 -1부터 오른쪽 1까지, 페달은 0부터 1까지 입력합니다. 수동 시간 진행 중에는 `render()`를 호출해야 새 프레임을 그립니다.
+Camera indices are 0 (driver), 1 (third person) and 2 (overhead). Steering input ranges from -1 to 1, and pedal inputs range from 0 to 1. During manual stepping, call `render()` to draw the new frame.
 
-## 알려진 한계
+When the training expansion is installed, its added arenas also emit a client-side `drivin:training-completed` event with the course, score, result, time and feedback. This event is not independently verified and is not a driver credential.
 
-- 전시 연습에 맞춰 길과 주차칸을 넓히고 경사로 정지 구역을 흰 선 사이 6m로 표시합니다. 실제 시험의 무작위 전조등·와이퍼 과제, 감독관 판단, 엔진 회전수, 다른 차량은 구현하지 않습니다.
-- 축간거리 2.65m의 자전거 모델에 크리핑, 경사 중력, 저항과 조향 복원을 적용합니다. 실제 타이어의 미끄러짐과 충돌 충격은 재현하지 않습니다. 정지 상태의 기준은 절대 속도 0.01m/s 미만입니다.
-- 차체 4.44m × 1.82m의 네 모서리와 옆면, 바퀴 네 곳을 검사합니다. 선에 계속 닿아 있는 동안은 한 번만 감점합니다. 경계에서 3.2m 넘게 벗어나거나 출발 위치에서 3m 넘게 후진하면 코스 이탈로 실격합니다. 장식물은 물리 충돌 대상에서 제외합니다.
-- 1280×800 데스크톱을 기준으로 구성합니다. 모바일은 세로 화면에서 조작할 수 있지만 기기별 터치 반응과 GPU 성능에는 차이가 있습니다. 효과음은 기본 음소거이며 음성 안내는 제공하지 않습니다.
-- 로컬 번들에 포함한 [Three.js](licenses/three.txt)와 [Pretendard](licenses/pretendard.txt)의 라이선스는 빌드 파일에도 함께 표시합니다.
+## Project structure
+
+```text
+src/
+  main.ts             Application controller
+  ui.ts               Game interface, instructions and results
+  style.css           Responsive visual styling
+  course.ts           Original course geometry
+  exam.ts             Original assessment and scoring
+  car.ts              Vehicle model and driving dynamics
+  scene.ts            3D rendering and camera control
+  model.ts            3D vehicle appearance
+  art.ts              Shared geometry, textures and signs
+  landscape.ts        Training facility, terrain and scenery
+  track.ts            Road markings and signals
+  drivin-*.mjs         Optional training-course expansion
+e2e/                  Playwright browser tests
+tests/                Unit and assessment tests
+screenshots/          Documentation and test captures
+licenses/             Third-party license notices
+```
+
+## Limitations
+
+- The simulator simplifies roads, parking dimensions, visual cues, real vehicle handling, tire behavior and collisions.
+- The original vehicle uses a bicycle steering model with a 2.65-meter wheelbase, creep, slope forces, drag and steering return. It does not reproduce real tire slip or impact dynamics.
+- The original track checks a simplified 4.44-by-1.82-meter vehicle footprint. Prolonged continuous line contact counts as one deduction; major departures may result in simulated disqualification. Decorative objects are not generally physical collision obstacles in the original course.
+- The independent practice arenas use their own simplified traffic and collision rules.
+- Actual road traffic, weather, examiner judgment, random vehicle-control tasks and real-world hazards are not comprehensively reproduced.
+- Browser and mobile GPU performance and touch input vary by device.
+- Simulator scores are not verified certificates, official driving records or substitutes for professional assessment.
+
+## Licensing and commercial permissions
+
+The DRIVIN-specific original additions that the project publisher owns or is authorized to license are intended for **non-commercial use** under the proposed [DRIVIN Non-Commercial Use License](LICENSE-NONCOMMERCIAL.md), once the publisher confirms the applicable rights.
+
+Personal practice, private study and qualifying non-commercial modifications are permitted under that license. Commercial use of those covered additions, including paid training deployments, commercial white-label products, resale, paid access, advertising-supported services and business operations, requires separate written authorization. Any rights granted under an applicable upstream or third-party license remain unaffected.
+
+This is a source-available, non-commercial licensing model for the covered DRIVIN additions, not a claim that the entire repository is open source or that its upstream code has been relicensed.
+
+**Upstream project:** [minwoo19930301/driving-exam-astra](https://github.com/minwoo19930301/driving-exam-astra). Preserve the original author's copyright notices, applicable license terms and attribution. Confirm the upstream license and permissions before publishing or distributing this adaptation. The absence of an upstream license file is not permission to reuse the source.
+
+Third-party software, fonts and assets remain governed by their respective terms, including:
+
+- [Three.js license](licenses/three.txt)
+- [Pretendard license](licenses/pretendard.txt)
+
+Keep the applicable third-party notices in distributed builds.
+
+For commercial licensing inquiries, partnership requests and driving-school integrations, contact the DRIVIN.COURSES project publisher through [drivin.courses](https://drivin.courses/).
+
+---
+
+**DRIVIN.COURSES — Play. Practice. Pass.**
+
+Independent virtual driving practice. Not affiliated with or endorsed by a DMV, DDS or government licensing agency.
