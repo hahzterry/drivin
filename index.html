@@ -1,15 +1,463 @@
+
 <!doctype html>
-<html lang="ko">
+<html lang="en-US">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#0b192c" />
-    <link rel="icon" href="data:," />
-    <title>드라이브 랩 | 장내 기능시험 시뮬레이터</title>
+
+    <!-- MOBILE OPTIMIZATION -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <meta name="theme-color" content="#080D12" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="DRIVIN" />
+    <meta name="apple-mobile-web-app-title" content="DRIVIN" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <!-- PRIMARY SEO -->
+    <title>Free Driving Test Simulator Online | DRIVIN.COURSES</title>
+
+    <meta
+      name="description"
+      content="Practice driving online with DRIVIN.COURSES, a free interactive 3D driving test simulator. Learn vehicle controls, parking, braking and essential driving skills before getting behind the wheel."
+    />
+
+    <meta name="author" content="DRIVIN.COURSES" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="language" content="English" />
+    <meta name="geo.region" content="US" />
+
+    <link rel="canonical" href="https://drivin.courses/" />
+    <link rel="alternate" hreflang="en-us" href="https://drivin.courses/" />
+    <link rel="alternate" hreflang="x-default" href="https://drivin.courses/" />
+
+    <!-- FACEBOOK / LINKEDIN -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DRIVIN.COURSES" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://drivin.courses/" />
+
+    <meta
+      property="og:title"
+      content="DRIVIN.COURSES — Play. Practice. Pass."
+    />
+
+    <meta
+      property="og:description"
+      content="Your driving test starts here. Practice essential driving skills in an interactive 3D simulator. Play directly from your phone or computer."
+    />
+
+    <!-- Add after uploading your social cover:
+    <meta property="og:image"
+      content="https://drivin.courses/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    -->
+
+    <!-- X / TWITTER -->
+    <meta name="twitter:card" content="summary" />
+
+    <meta
+      name="twitter:title"
+      content="DRIVIN.COURSES | Free 3D Driving Simulator"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Play. Practice. Pass. Build your driving skills with an interactive 3D driving simulator."
+    />
+
+    <!-- CUSTOM DRIVIN FAVICON -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080D12'/%3E%3Cpath d='M25 20H52C73 20 83 32 83 50S73 80 52 80H25L36 20ZM45 36L40 64H52C62 64 67 59 67 50S62 36 52 36Z' fill='%23B6FF38'/%3E%3C/svg%3E"
+    />
+
+    <!-- MODERN GEN Z TYPOGRAPHY -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- STRUCTURED SEO DATA -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "DRIVIN.COURSES",
+        "alternateName": "DRIVIN",
+        "url": "https://drivin.courses/",
+        "description": "An interactive browser-based 3D driving simulator for practicing essential driving skills.",
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Driving Simulator",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "JavaScript and WebGL",
+        "inLanguage": "en-US",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "DRIVIN.COURSES",
+          "url": "https://drivin.courses/"
+        },
+        "audience": {
+          "@type": "EducationalAudience",
+          "educationalRole": "student"
+        }
+      }
+    </script>
+
+    <!-- BRAND FOUNDATION -->
+    <style>
+      :root {
+        --drivin-bg: #080d12;
+        --drivin-surface: #101820;
+        --drivin-panel: #151f29;
+        --drivin-accent: #b6ff38;
+        --drivin-accent-hover: #d0ff7c;
+        --drivin-text: #f5f7fa;
+        --drivin-muted: #94a3b8;
+        --drivin-border: #263440;
+        --drivin-danger: #ff4757;
+        --drivin-warning: #ffc107;
+        --drivin-success: #22c55e;
+
+        --drivin-font-display:
+          "Barlow Condensed", Impact, sans-serif;
+
+        --drivin-font-heading:
+          "Space Grotesk", Arial, sans-serif;
+
+        --drivin-font-body:
+          "Inter", Arial, sans-serif;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        min-height: 100%;
+        background: var(--drivin-bg);
+        color: var(--drivin-text);
+        font-family: var(--drivin-font-body);
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      #world {
+        display: block;
+        touch-action: none;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+      }
+
+      button {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--drivin-accent);
+        outline-offset: 4px;
+      }
+
+      ::selection {
+        background: var(--drivin-accent);
+        color: var(--drivin-bg);
+      }
+
+      /* INITIAL LOADING EXPERIENCE */
+
+      #drivin-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background:
+          radial-gradient(
+            ellipse at 50% 70%,
+            rgba(182, 255, 56, 0.07),
+            transparent 60%
+          ),
+          #080d12;
+        text-align: center;
+        transition: opacity 0.35s ease;
+      }
+
+      #drivin-loader.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .drivin-logo {
+        font-family: var(--drivin-font-display);
+        font-size: clamp(52px, 12vw, 112px);
+        font-weight: 900;
+        font-style: italic;
+        line-height: 0.9;
+        letter-spacing: -2px;
+        color: #ffffff;
+      }
+
+      .drivin-logo span {
+        color: var(--drivin-accent);
+      }
+
+      .drivin-domain {
+        margin-top: 12px;
+        font-family: var(--drivin-font-heading);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 6px;
+        color: var(--drivin-muted);
+      }
+
+      .drivin-tagline {
+        margin: 28px 0 8px;
+        font-family: var(--drivin-font-heading);
+        font-size: clamp(22px, 5vw, 36px);
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .drivin-subtitle {
+        max-width: 340px;
+        color: var(--drivin-muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .drivin-progress {
+        width: min(260px, 75vw);
+        height: 5px;
+        margin-top: 36px;
+        background: #25313b;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      .drivin-progress-bar {
+        width: 40%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--drivin-accent);
+        animation: drivin-loading 1.2s infinite ease-in-out;
+      }
+
+      .drivin-loading-label {
+        margin-top: 14px;
+        color: var(--drivin-accent);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      .drivin-retry {
+        margin-top: 20px;
+        padding: 12px 24px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--drivin-accent);
+        color: var(--drivin-bg);
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .drivin-retry[hidden] {
+        display: none;
+      }
+
+      @keyframes drivin-loading {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(350%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .drivin-progress-bar {
+          animation: none;
+          width: 100%;
+        }
+
+        #drivin-loader {
+          transition: none;
+        }
+      }
+
+      .drivin-noscript {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: grid;
+        place-content: center;
+        padding: 24px;
+        text-align: center;
+        background: var(--drivin-bg);
+        color: white;
+      }
+    </style>
   </head>
+
   <body>
-    <canvas id="world"></canvas>
+    <!-- BRANDED LOADING SCREEN -->
+    <div
+      id="drivin-loader"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="drivin-logo">
+        DRIVIN<span>.</span>
+      </div>
+
+      <div class="drivin-domain">COURSES</div>
+
+      <div class="drivin-tagline">
+        PLAY. PRACTICE. PASS.
+      </div>
+
+      <div class="drivin-subtitle">
+        Your driving test starts here.
+        Build your skills behind the virtual wheel.
+      </div>
+
+      <div class="drivin-progress" aria-hidden="true">
+        <div class="drivin-progress-bar"></div>
+      </div>
+
+      <div
+        class="drivin-loading-label"
+        id="drivin-loading-label"
+      >
+        STARTING YOUR ENGINE
+      </div>
+
+      <button
+        class="drivin-retry"
+        id="drivin-retry"
+        type="button"
+        hidden
+      >
+        RELOAD SIMULATOR
+      </button>
+    </div>
+
+    <!-- ORIGINAL 3D GAME ENGINE -->
+    <canvas id="world" aria-label="3D driving simulator"></canvas>
+
+    <!-- ORIGINAL APPLICATION INTERFACE -->
     <div id="app"></div>
+
+    <!-- JAVASCRIPT FALLBACK -->
+    <noscript>
+      <div class="drivin-noscript">
+        <h1>DRIVIN.COURSES</h1>
+
+        <h2>Free 3D Driving Simulator</h2>
+
+        <p>
+          Practice parking, braking, vehicle controls
+          and essential driving skills online.
+        </p>
+
+        <p>
+          Please enable JavaScript to start driving.
+        </p>
+
+        <p>
+          This simulator is an educational practice tool
+          and is not an official DMV examination.
+        </p>
+      </div>
+    </noscript>
+
+    <!-- LOADING SCREEN CONTROLLER -->
+    <script>
+      (() => {
+        const loader = document.getElementById("drivin-loader");
+        const app = document.getElementById("app");
+        const label = document.getElementById("drivin-loading-label");
+        const retry = document.getElementById("drivin-retry");
+
+        let observer;
+        let timeout;
+        let finished = false;
+
+        function hideLoader() {
+          if (finished) return;
+          finished = true;
+
+          observer?.disconnect();
+          clearTimeout(timeout);
+
+          loader.classList.add("is-hidden");
+
+          setTimeout(() => {
+            loader.remove();
+          }, 400);
+        }
+
+        function showError() {
+          if (finished) return;
+
+          label.textContent = "SIMULATOR IS TAKING LONGER THAN EXPECTED";
+          retry.hidden = false;
+        }
+
+        retry.addEventListener("click", () => {
+          window.location.reload();
+        });
+
+        window.addEventListener(
+          "drivin:ready",
+          hideLoader,
+          { once: true }
+        );
+
+        observer = new MutationObserver(() => {
+          if (app.childElementCount > 0) {
+            requestAnimationFrame(hideLoader);
+          }
+        });
+
+        observer.observe(app, {
+          childList: true,
+          subtree: true
+        });
+
+        timeout = setTimeout(showError, 15000);
+      })();
+    </script>
+
+    <!-- ORIGINAL VITE ENTRY POINT -->
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
